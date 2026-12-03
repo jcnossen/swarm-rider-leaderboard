@@ -5,6 +5,7 @@ Reads, when present (nothing leaves your machine):
   claude-code  ~/.claude/projects/**/*.jsonl          ($CLAUDE_CONFIG_DIR)
   codex        ~/.codex/sessions/**/*.jsonl           ($CODEX_HOME)
   gemini-cli   ~/.gemini/tmp/*/chats/*.json
+  agy          ~/.gemini/antigravity{-cli,}/brain/*/.system_generated/logs/**/*.jsonl
   opencode     ~/.local/share/opencode/opencode.db and storage/message/**/*.json
 
 Every tool's numbers are mapped to the same four fields: fresh input,
@@ -24,7 +25,7 @@ from pathlib import Path
 
 FIELDS = ("input_tokens", "output_tokens",
           "cache_creation_input_tokens", "cache_read_input_tokens")
-SOURCES = ("claude-code", "codex", "gemini-cli", "opencode")
+SOURCES = ("claude-code", "codex", "gemini-cli", "agy", "opencode")
 
 
 def _int(v):
@@ -121,6 +122,27 @@ def gemini_cli(home):
                    _int(t.get("input")) - cached, _int(t.get("output")) + _int(t.get("thoughts")), 0, cached)
 
 
+def agy(home):
+    """Antigravity CLI (agy) and the Antigravity app."""
+    seen = set()
+    for app in ("antigravity-cli", "antigravity"):
+        brain = home / ".gemini" / app / "brain"
+        for path in brain.glob("*/.system_generated/logs/**/*.jsonl"):
+            conversation = path.relative_to(brain).parts[0]
+            for d in _jsonl(path):
+                if not isinstance(d, dict) or "input_tokens" not in d:
+                    continue
+                # One step is logged in transcript, transcript_full and their chunks: count it once.
+                key = (conversation, d.get("step_index"), d.get("created_at"))
+                if key in seen:
+                    continue
+                seen.add(key)
+                # input_tokens does not include the cached part.
+                yield (d.get("created_at") or "", d.get("model"),
+                       _int(d.get("input_tokens")), _int(d.get("output_tokens")),
+                       0, _int(d.get("cache_read_tokens")))
+
+
 def _opencode_row(data, created):
     if not isinstance(data, dict) or data.get("role") != "assistant":
         return None
@@ -167,7 +189,8 @@ def opencode(home):
             yield row
 
 
-READERS = {"claude-code": claude_code, "codex": codex, "gemini-cli": gemini_cli, "opencode": opencode}
+READERS = {"claude-code": claude_code, "codex": codex, "gemini-cli": gemini_cli,
+           "agy": agy, "opencode": opencode}
 
 
 def count(home=None):
@@ -206,7 +229,7 @@ def main():
         print()
         return
     if not data:
-        sys.exit("No usage found. Looked for Claude Code, Codex, Gemini CLI and OpenCode logs.")
+        sys.exit("No usage found. Looked for Claude Code, Codex, Gemini CLI, Antigravity and OpenCode logs.")
     print(f"{'month':8} {'total':>16} {'output':>14} {'messages':>9}  sources")
     for month, m in data.items():
         src = ", ".join(m["sources"])

@@ -143,7 +143,7 @@ def board_md(entries):
 
 def page_md(entries):
     ladder = " · ".join(f"{n} {human(f)}+" if f else n for f, n in LEVELS)
-    return (f"# Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, OpenCode.\n\n"
+    return (f"# Rider Leaderboard\n\nAI coding tokens burned in {BOARD_LABEL}: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.\n\n"
             f"```sh\n{JOIN}\n```\n\n" + board_md(entries) +
             f"\n{ladder} · [data](leaderboard.json)\n\n## How it works\n\n" + how_md())
 
@@ -183,7 +183,7 @@ th{{color:#4f8f5e;font-weight:400}} .s{{color:#4f8f5e;font-size:.8rem}}
 .how-t td,.how-t th{{font-size:.85rem;vertical-align:top}} .n{{text-align:right;color:#39ff6a}}
 </style></head><body><main>
 <h1>Rider Leaderboard</h1>
-<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>: Claude Code, Codex, Gemini CLI, OpenCode.</p>
+<p>AI coding tokens burned in <b style="color:#c8ffd4;font-weight:400">{BOARD_LABEL}</b>: Claude Code, Codex, Gemini CLI, Antigravity, OpenCode.</p>
 <pre>{html.escape(JOIN)}</pre>
 <table>{rows}</table>
 <p style="margin-top:40px;font-size:.85rem">{ladder} · <a href="#how" id=howbtn>how it works</a></p>
@@ -206,7 +206,7 @@ def outputs(entries):
     data = {"latest_month": latest, "levels": [{"name": n, "min_tokens": f} for f, n in LEVELS],
             "entries": sorted(entries, key=lambda e: (e["month"], -e["total_tokens"]), reverse=True)}
     llms = ("# Rider Leaderboard\n\n"
-            "> Monthly AI coding-agent token use (Claude Code, Codex, Gemini CLI, OpenCode), self-reported from local logs.\n\n"
+            "> Monthly AI coding-agent token use (Claude Code, Codex, Gemini CLI, Antigravity, OpenCode), self-reported from local logs.\n\n"
             "- [Leaderboard (markdown)](index.md)\n- [Raw data (JSON)](leaderboard.json)\n"
             f"- [Repository and how to join]({REPO_URL}#join)\n"
             f"\nJoin (run in a terminal): `{JOIN}`\n")

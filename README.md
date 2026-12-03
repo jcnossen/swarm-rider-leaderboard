@@ -1,6 +1,6 @@
 # Rider Leaderboard
 
-Who burns the most AI coding tokens in a month? Claude Code, Codex, Gemini CLI and OpenCode all count.
+Who burns the most AI coding tokens in a month? Claude Code, Codex, Gemini CLI, Antigravity and OpenCode all count.
 
 A **Swarm Rider** runs so many coding agents in parallel (rival builds, reviewers, verifiers) that one month passes **10 billion tokens**. This board counts who is getting there.
 
@@ -80,6 +80,7 @@ Claude Code deletes its logs after about 30 days. So a month's number never goes
 | Claude Code | `~/.claude/projects/**/*.jsonl` (or `$CLAUDE_CONFIG_DIR`), subagents included |
 | Codex CLI | `~/.codex/sessions/**/*.jsonl` (or `$CODEX_HOME`) |
 | Gemini CLI | `~/.gemini/tmp/*/chats/*.json` |
+| Antigravity (`agy`) | `~/.gemini/antigravity-cli/brain/` and `~/.gemini/antigravity/brain/` |
 | OpenCode | `~/.local/share/opencode/opencode.db` and `storage/message/` |
 
 Each tool's numbers go into the same four fields. Cached input becomes cache reads, and reasoning tokens count as output. Repeated log lines count once. Your entry also lists the tokens for each tool.

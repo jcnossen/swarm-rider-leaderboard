@@ -156,6 +156,22 @@ class Count(unittest.TestCase):
         self.assertEqual((m["input_tokens"], m["output_tokens"], m["cache_read_input_tokens"]), (40, 12, 60))
         self.assertEqual(m["sources"], {"gemini-cli": 112})
 
+    def test_agy_counts_each_step_once(self):
+        step = {"step_index": 1, "created_at": "2026-12-02T00:00:00Z", "model": "gemini-x",
+                "input_tokens": 100, "cache_read_tokens": 600, "output_tokens": 5}
+        rows = [{"step_index": 0, "created_at": "2026-12-02T00:00:00Z", "type": "USER_INPUT"},
+                step, {**step, "step_index": 2, "created_at": "2026-12-02T00:00:01Z"}]
+        with tempfile.TemporaryDirectory() as d:
+            logs = Path(d) / ".gemini" / "antigravity-cli" / "brain" / "conv" / ".system_generated" / "logs"
+            for name in ("transcript.jsonl", "transcript_full.jsonl", "chunks/transcript/00000000.jsonl"):
+                p = logs / name
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("\n".join(json.dumps(r) for r in rows))
+            m = count(Path(d))["2026-12"]
+        self.assertEqual((m["input_tokens"], m["output_tokens"], m["cache_read_input_tokens"]), (200, 10, 1200))
+        self.assertEqual(m["messages"], 2)
+        self.assertEqual(m["sources"], {"agy": 1410})
+
     def test_opencode_db_and_files(self):
         ms = int(dt.datetime(2026, 12, 3, tzinfo=dt.timezone.utc).timestamp() * 1000)
         msg = {"role": "assistant", "modelID": "oc-x", "time": {"created": ms},

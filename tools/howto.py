@@ -58,6 +58,7 @@ HOW = [
         ("Claude Code", "`~/.claude/projects/**/*.jsonl`, subagents included"),
         ("Codex CLI", "`~/.codex/sessions/**/*.jsonl`"),
         ("Gemini CLI", "`~/.gemini/tmp/*/chats/*.json`"),
+        ("Antigravity (`agy`)", "`~/.gemini/antigravity-cli/brain/` and `~/.gemini/antigravity/brain/`"),
         ("OpenCode", "`~/.local/share/opencode/opencode.db`"),
     ]),
     ("p", "Tokens = fresh input + output (reasoning included) + cache writes + cache reads, "
