@@ -1,12 +1,12 @@
 {
   "handle": "jcnossen",
   "month": "2026-12",
-  "total_tokens": 12398083941,
-  "input_tokens": 164353352,
-  "output_tokens": 51408553,
+  "total_tokens": 12443024519,
+  "input_tokens": 166208004,
+  "output_tokens": 51629095,
   "cache_creation_input_tokens": 110371915,
-  "cache_read_input_tokens": 12071950121,
-  "messages": 53140,
+  "cache_read_input_tokens": 12114815505,
+  "messages": 53430,
   "models": [
     "claude-fable-5-2",
     "claude-haiku-5-5",
@@ -23,10 +23,10 @@
     "gpt-6.3-astra"
   ],
   "sources": {
-    "agy": 3970637364,
+    "agy": 3994514817,
     "claude-code": 6975447875,
-    "codex": 1451998702
+    "codex": 1473061827
   },
   "source": "tools/count.py",
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }
